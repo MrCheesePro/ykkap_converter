@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ykkap's dungeon</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="converter-card">
+    <h1>File Converter</h1>
+    <p class="subtitle">Convert multiple files with individual settings</p>
+
+    <div class="upload-area" id="uploadArea">
+        <div class="upload-icon">📁</div>
+        <p>Drag & drop files here or click to select</p>
+        <p class="upload-hint">Supports multiple files - Each file can have its own conversion settings</p>
+        <input type="file" id="fileInput" class="file-input" multiple>
+    </div>
+
+    <div class="file-list" id="fileList">
+        <p class="empty-message">No files in queue. Click above to add files.</p>
+    </div>
+
+    <button class="convert-all-btn" id="convertAllBtn">Convert All Files in Queue</button>
+    
+    <div class="progress-container" id="progressContainer" style="display: none;">
+        <div class="progress-bar" id="progressBar">0%</div>
+        <div class="progress-details" id="progressDetails"></div>
+        <div class="time-estimate" id="timeEstimate"></div>
+    </div>
+
+    <div class="footer">
+        <p>Note: Each file has its own conversion settings. Progress bars show conversion status and estimated time remaining.</p>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
